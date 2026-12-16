@@ -1,4 +1,4 @@
-from pydantic import Field, SecretStr
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -6,18 +6,16 @@ from sqlalchemy import URL
 class DBConfig(BaseSettings):
     host: str = Field(default="localhost", alias="DB_HOST")
     port: int = Field(default=5432, alias="DB_PORT")
-    user: str = Field(alias="DB_USER")
-    password: SecretStr = Field(alias="DB_PASS")
     name: str = Field(alias="DB_NAME")
     use_logging: bool = Field(default=False, alias="DB_USE_LOGGING")
     pool_size: int = Field(default=5, alias="DB_POOL_SIZE")
     max_overflow: int = Field(default=5, alias="DB_MAX_OVERFLOW")
 
-    def get_url(self) -> URL:
+    def get_url(self, username: str, password: str) -> URL:
         return URL.create(
             drivername="postgresql+psycopg",
-            username=self.user,
-            password=self.password.get_secret_value(),
+            username=username,
+            password=password,
             host=self.host,
             port=self.port,
             database=self.name,
