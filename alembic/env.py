@@ -8,7 +8,7 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from app.config import settings
+from app.config import settings, DevConfig
 from app.models import Base
 
 # this is the Alembic Config object, which provides
@@ -25,18 +25,6 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
-
-
-class DevConfig(BaseSettings):
-    user: str = Field(alias="DB_USER")
-    password: SecretStr = Field(alias="DB_PASS")
-
-    model_config = SettingsConfigDict(
-        env_file="src/settings/.env.dev",
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
-
 
 dev_config = DevConfig()
 

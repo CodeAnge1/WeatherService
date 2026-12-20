@@ -1,6 +1,17 @@
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
+
+
+class DevConfig(BaseSettings):
+    user: str = Field(alias="DB_USER")
+    password: SecretStr = Field(alias="DB_PASS")
+
+    model_config = SettingsConfigDict(
+        env_file="src/settings/.env.dev",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
 
 class DBConfig(BaseSettings):
