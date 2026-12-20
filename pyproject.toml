@@ -4,7 +4,21 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.1",
+    "faker>=40.83.0",
     "psycopg[binary]>=3.3.11",
+    "pyarrow>=27.0.0",
+    "pycountry>=26.2.16",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
+    "tqdm>=4.70.2",
 ]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[project.scripts]
+generate = "app.generator.main:main"
