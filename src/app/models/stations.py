@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Float, ForeignKey, Integer, String
+from sqlalchemy import Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -46,4 +46,23 @@ class WeatherStation(Base):
     )
     external_ids: Mapped[list[ExternalId]] = relationship(
         "ExternalId", back_populates="station"
+    )
+    info: Mapped[StationInfo | None] = relationship(
+        "StationInfo", back_populates="station", cascade="all, delete-orphan"
+    )
+
+
+class StationInfo(Base):
+    __tablename__ = "station_info"
+
+    station_id: Mapped[int] = mapped_column(
+        ForeignKey("weather_stations.id", ondelete="CASCADE"), 
+        primary_key=True
+    )
+
+    address: Mapped[str | None] = mapped_column(String, nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    station: Mapped[WeatherStation] = relationship(
+        "WeatherStation", back_populates="info"
     )
