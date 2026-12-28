@@ -10,6 +10,7 @@ dependencies = [
     "pycountry>=26.2.16",
     "pydantic-settings>=2.16.4",
     "sqlalchemy>=2.1.10",
+    "tkintermapview>=1.32",
     "tqdm>=4.70.2",
 ]
 
@@ -22,3 +23,4 @@ module-name = "app"
 
 [project.scripts]
 generate = "app.generator.main:main"
+app = "app.main:main"
